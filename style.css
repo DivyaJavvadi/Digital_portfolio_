@@ -1,0 +1,459 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #222;
+  --primary: #0077ff;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #f1f1f1;
+  --primary: #1e90ff;
+}
+
+/* Navbar */
+header {
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #ccc;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 10%;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 10px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+}
+
+#theme-toggle {
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(to right, #0077ff, #00c6ff);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.highlight {
+  color: yellow;
+}
+
+.typing {
+  margin: 10px 0;
+  font-size: 1.2rem;
+}
+
+.social-icons a {
+  margin: 0 10px;
+  font-size: 1.5rem;
+  color: white;
+}
+
+/* Sections */
+section {
+  padding: 50px 10%;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+/* About Section */
+#about {
+  display: flex;
+  flex-direction: column;   /* Stack heading above content */
+  align-items: center;      /* Center everything horizontally */
+  justify-content: center;
+  min-height: 100vh;        /* Full viewport height */
+  padding: 40px 20px;
+  scroll-margin-top: 80px;  /* Adjust for fixed navbar */
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* About heading */
+#about h2 {
+  font-size: 32px;
+  margin-bottom: 30px;      /* Space between heading and content */
+  color: #0077ff;
+}
+
+/* Inner container (image + text) */
+.about-container {
+  display: flex;
+  flex-direction: column;    /* Stack image above text */
+  align-items: center;
+  gap: 20px;
+  max-width: 800px;
+}
+
+/* Profile image */
+.about-container img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* About text */
+.about-container p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: none;
+}
+
+
+/* Skills */
+/* Skills Section */
+#skills {
+  display: flex;
+  flex-direction: column;   /* Stack heading above content */
+  align-items: center;      /* Center horizontally */
+  justify-content: center;  /* Center vertically */
+  min-height: 100vh;        /* Full viewport height */
+  padding: 40px 20px;
+  scroll-margin-top: 80px;  /* Adjust for fixed navbar */
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Heading */
+#skills h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #0077ff;
+}
+
+/* Skill bars container */
+.skills-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Skill bars */
+.skill-bar {
+  background: none;
+  border-radius: 25px;
+  overflow: hidden;
+  height: 25px;
+}
+
+.skill-bar span {
+  display: block;
+  height: 100%;
+  background-color: #4CAF50; /* You can change color per skill */
+  text-align: right;
+  padding-right: 10px;
+  line-height: 25px;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 25px;
+}
+/* Education Section */
+/*Education Section */
+#education {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  scroll-margin-top: 80px;  /* For fixed navbar */
+  box-sizing: border-box;
+  text-align: center;
+  background: none;
+}
+
+/* Heading */
+#education h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #0077ff;
+}
+
+/* Timeline container */
+.timeline-container {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Vertical timeline line */
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: #4CAF50;
+  border-radius: 2px;
+}
+
+/* Timeline item */
+.timeline-item {
+  position: relative;
+  margin: 40px 0;
+  display: flex;
+  justify-content: center;  /* Center content */
+  width: 100%;
+  transition: transform 0.3s;
+}
+
+/* Timeline dot */
+.timeline-dot {
+  width: 20px;
+  height: 20px;
+  background: #4CAF50;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Timeline content */
+.timeline-content {
+  width: 90%;
+  max-width: 400px;
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover effect */
+.timeline-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Timeline headings */
+.timeline-content h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #4CAF50;
+}
+
+/* Timeline text */
+.timeline-content p {
+  margin: 0;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Responsive: Mobile view */
+@media (max-width: 767px) {
+  .timeline-content {
+    width: 90%;
+  }
+}
+
+
+
+
+/* Projects */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.project-card img {
+  width: 60%;
+  border-radius: 10px;
+}
+
+/* Certificates Section */
+
+
+/* Fun Facts */
+/* Fun Facts Section */
+#funfacts {
+  display: flex;
+  flex-direction: column;   /* Heading on top, content below */
+  align-items: center;      /* Center horizontally */
+  justify-content: center;  /* Center vertically */
+  min-height: 100vh;        /* Full viewport height */
+  padding: 40px 20px;
+  scroll-margin-top: 80px;  /* Adjust for fixed navbar */
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Heading */
+#funfacts h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #0077ff;
+}
+
+/* Fun facts grid */
+.facts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 300%;
+  max-width: 800px;
+}
+
+/* Individual fact cards */
+.fact-card {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #4CAF50;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+/* Useful Tool Section */
+.usefultool {
+  text-align: center;              /* Center heading & content */
+  padding: 50px 20px;
+  background: #f9f9f9;
+}
+
+.usefultool h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Tool box container */
+.tool-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;             /* Center horizontally */
+  justify-content: center;         /* Center vertically if needed */
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 500px;
+  margin: 0 auto;                  /* Center the box itself */
+}
+
+/* Textarea styling */
+.tool-container textarea {
+  width: 100%;
+  max-width: 400px;
+  height: 150px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  resize: none;
+  margin-bottom: 15px;
+}
+
+/* Results display */
+.tool-results {
+  display: flex;
+  gap: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* Contact */
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: auto;
+}
+
+form input, form textarea {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.btn {
+  background: var(--primary);
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--bg);
+  border-top: 1px solid #ccc;
+}
